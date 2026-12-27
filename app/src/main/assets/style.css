@@ -422,3 +422,10 @@ body {
   margin: 4px 0;
   color: #555;
 }
+.card img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
+}
