@@ -154,112 +154,120 @@ body {
   cursor: pointer;
 }
 
-/* لیست کارت‌ها */
+/* ========== کارت جدید (شبیه عکس) ========== */
 .components-list {
   padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .component-card {
   background: white;
-  border-radius: 14px;
+  border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.1);
-  border: 2px solid #f39c12;
-  height: 160px;          /* ارتفاع ثابت کارت */
-  display: flex;
-  flex-direction: column;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  border: 1px solid #e0e0e0;
 }
 
 .card-top {
   display: flex;
-  height: 110px;          /* ارتفاع ثابت قسمت بالا */
-  overflow: hidden;
+  padding: 12px;
+  gap: 12px;
+  min-height: 120px;
 }
 
 .card-info {
   flex: 1;
-  padding: 10px 12px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .card-info .name {
-  background: #f1c40f;
-  padding: 8px 12px;
-  border-radius: 8px;
+  background: #bbdefb;
+  padding: 12px 14px;
+  border-radius: 12px;
   font-weight: bold;
-  font-size: 14px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 15px;
+  color: #0d47a1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-info .name .icon {
+  font-size: 18px;
 }
 
 .card-info .value {
-  background: #fef9e7;
-  padding: 8px 12px;
-  border-radius: 8px;
-  font-size: 13px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  background: #c8e6c9;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #1b5e20;
 }
 
 .card-image {
-  width: 110px;           /* عرض ثابت عکس */
-  height: 110px;          /* ارتفاع ثابت عکس */
-  background: #3498db;
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
-  font-size: 12px;
+  background: #f5f5f5;
   flex-shrink: 0;
-  overflow: hidden;
 }
 
 .card-image img {
   width: 100%;
   height: 100%;
-  object-fit: cover;      /* عکس برش می‌خوره تا کامل پر کنه */
-  object-position: center;
+  object-fit: cover;
+}
+
+.card-image span {
+  font-size: 12px;
+  color: #999;
 }
 
 .card-buttons {
   display: flex;
-  height: 48px;           /* ارتفاع ثابت دکمه‌ها */
-  border-top: 1px solid #eee;
+  gap: 8px;
+  padding: 10px 12px 14px;
 }
 
 .card-buttons button {
   flex: 1;
+  padding: 11px 6px;
   border: none;
+  border-radius: 12px;
   font-size: 13px;
   font-weight: bold;
-  cursor: pointer;
-}
-}
-
-.btn-details {
-  background: #d5f5e3;
-  color: #1e8449;
-}
-
-.btn-edit {
-  background: #27ae60;
   color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
 }
 
 .btn-delete {
-  background: #abebc6;
-  color: #1e8449;
+  background: #e53935;
 }
 
-/* ========== فرم ثبت قطعه (رنگ‌های ملایم) ========== */
+.btn-edit {
+  background: #43a047;
+}
+
+.btn-details {
+  background: #1e88e5;
+}
+
+/* ========== فرم ========== */
 .form-container {
   padding: 16px;
   background: #f5f0e6;
@@ -436,11 +444,4 @@ body {
   font-size: 13px;
   margin: 4px 0;
   color: #555;
-}
-.card img {
-    width: 90px;
-    height: 90px;
-    object-fit: cover;
-    display: block;
-    flex-shrink: 0;
 }
