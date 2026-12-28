@@ -66,33 +66,61 @@ function saveComponents(data) {
 }
 
 // ==================== نمایش کارت‌های یک دسته ====================
-card.innerHTML = `
-  <div class="card-top">
-    <div class="card-info">
-      <div class="name">
-        <span class="icon">⚡</span>
-        نام قطعه: ${comp.name || '-'}
+function renderComponents(filter = '') {
+  const list = document.getElementById('components-list');
+  list.innerHTML = '';
+
+  let components = getComponents().filter(c => c.category === currentCategory);
+
+  // جستجو
+  if (filter) {
+    const normalizedFilter = normalizeText(filter);
+    components = components.filter(c => {
+      return normalizeText(c.name).includes(normalizedFilter) ||
+             normalizeText(c.value).includes(normalizedFilter) ||
+             normalizeText(c.power).includes(normalizedFilter);
+    });
+  }
+
+  if (components.length === 0) {
+    list.innerHTML = '<p style="text-align:center;color:#888;margin-top:40px;">هیچ قطعه‌ای ثبت نشده</p>';
+    return;
+  }
+
+  components.forEach(comp => {
+    const card = document.createElement('div');
+    card.className = 'component-card';
+
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="card-info">
+          <div class="name">
+            <span class="icon">⚡</span>
+            نام قطعه: ${comp.name || '-'}
+          </div>
+          <div class="value">
+            مقدار قطعه: ${comp.value || '-'}
+          </div>
+        </div>
+        <div class="card-image">
+          \( {comp.image ? `<img src=" \){comp.image}" alt="عکس">` : '<span>بدون عکس</span>'}
+        </div>
       </div>
-      <div class="value">
-        مقدار قطعه: ${comp.value || '-'}
+      <div class="card-buttons">
+        <button class="btn-delete" onclick="deleteComponent('${comp.id}')">
+          🗑 حذف
+        </button>
+        <button class="btn-edit" onclick="editComponent('${comp.id}')">
+          ✏️ ویرایش
+        </button>
+        <button class="btn-details" onclick="showDetails('${comp.id}')">
+          ℹ️ جزئیات بیشتر
+        </button>
       </div>
-    </div>
-    <div class="card-image">
-      \( {comp.image ? `<img src=" \){comp.image}" alt="عکس">` : '<span>بدون عکس</span>'}
-    </div>
-  </div>
-  <div class="card-buttons">
-    <button class="btn-delete" onclick="deleteComponent('${comp.id}')">
-      🗑 حذف
-    </button>
-    <button class="btn-edit" onclick="editComponent('${comp.id}')">
-      ✏️ ویرایش
-    </button>
-    <button class="btn-details" onclick="showDetails('${comp.id}')">
-      ℹ️ جزئیات بیشتر
-    </button>
-  </div>
-`;
+    `;
+    list.appendChild(card);
+  });
+}
 
 // ==================== نرمال کردن متن برای جستجو (فارسی/انگلیسی) ====================
 function normalizeText(text) {
@@ -185,7 +213,6 @@ function saveComponent() {
   if (editingId) {
     const index = components.findIndex(c => c.id === editingId);
     if (index !== -1) {
-      // اگر عکس جدید انتخاب نشده، عکس قبلی رو نگه دار
       if (!currentImage) data.image = components[index].image;
       components[index] = data;
     }
