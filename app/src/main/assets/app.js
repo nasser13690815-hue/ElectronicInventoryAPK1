@@ -1,4 +1,3 @@
-// ==================== داده‌ها و دسته‌بندی‌ها ====================
 const categories = [
   { id: 'resistor', name: 'مقاومت' },
   { id: 'capacitor', name: 'خازن' },
@@ -23,7 +22,6 @@ let currentCategory = null;
 let editingId = null;
 let currentImage = null;
 
-// ==================== مدیریت صفحات ====================
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
@@ -33,13 +31,10 @@ function goHome() {
   showScreen('home-screen');
 }
 
-// ==================== صفحه اصلی ====================
 function renderCategories() {
   const grid = document.getElementById('categories-grid');
-  if (!grid) return;
-  
   grid.innerHTML = '';
-
+  
   categories.forEach(cat => {
     const card = document.createElement('div');
     card.className = 'category-card';
@@ -49,7 +44,6 @@ function renderCategories() {
   });
 }
 
-// ==================== باز کردن دسته ====================
 function openCategory(id, name) {
   currentCategory = id;
   document.getElementById('category-title').textContent = name;
@@ -58,7 +52,6 @@ function openCategory(id, name) {
   showScreen('category-screen');
 }
 
-// ==================== دریافت قطعات ====================
 function getComponents() {
   return JSON.parse(localStorage.getItem('components') || '[]');
 }
@@ -67,7 +60,6 @@ function saveComponents(data) {
   localStorage.setItem('components', JSON.stringify(data));
 }
 
-// ==================== نمایش کارت‌ها ====================
 function renderComponents(filter = '') {
   const list = document.getElementById('components-list');
   list.innerHTML = '';
@@ -75,42 +67,36 @@ function renderComponents(filter = '') {
   let components = getComponents().filter(c => c.category === currentCategory);
 
   if (filter) {
-    const normalizedFilter = normalizeText(filter);
-    components = components.filter(c => {
-      return normalizeText(c.name).includes(normalizedFilter) ||
-             normalizeText(c.value).includes(normalizedFilter) ||
-             normalizeText(c.power).includes(normalizedFilter);
-    });
+    const q = normalizeText(filter);
+    components = components.filter(c => 
+      normalizeText(c.name).includes(q) ||
+      normalizeText(c.value).includes(q) ||
+      normalizeText(c.power).includes(q)
+    );
   }
 
   if (components.length === 0) {
-    list.innerHTML = '<p style="text-align:center;color:#888;margin-top:40px;">هیچ قطعه‌ای ثبت نشده</p>';
+    list.innerHTML = '<p style="text-align:center;color:#888;margin-top:50px;">هیچ قطعه‌ای ثبت نشده</p>';
     return;
   }
 
   components.forEach(comp => {
     const card = document.createElement('div');
     card.className = 'component-card';
-
     card.innerHTML = `
       <div class="card-top">
         <div class="card-info">
-          <div class="name">
-            <span class="icon">⚡</span>
-            نام قطعه: ${comp.name || '-'}
-          </div>
-          <div class="value">
-            مقدار قطعه: ${comp.value || '-'}
-          </div>
+          <div class="name">نام قطعه: ${comp.name || '-'}</div>
+          <div class="value">مقدار قطعه: ${comp.value || '-'}</div>
         </div>
         <div class="card-image">
-          \( {comp.image ? `<img src=" \){comp.image}" alt="عکس">` : '<span>بدون عکس</span>'}
+          \( {comp.image ? `<img src=" \){comp.image}">` : '<span>بدون عکس</span>'}
         </div>
       </div>
       <div class="card-buttons">
-        <button class="btn-delete" onclick="deleteComponent('${comp.id}')">🗑 حذف</button>
-        <button class="btn-edit" onclick="editComponent('${comp.id}')">✏️ ویرایش</button>
-        <button class="btn-details" onclick="showDetails('${comp.id}')">ℹ️ جزئیات بیشتر</button>
+        <button class="btn-delete" onclick="deleteComponent('${comp.id}')">حذف</button>
+        <button class="btn-edit" onclick="editComponent('${comp.id}')">ویرایش</button>
+        <button class="btn-details" onclick="showDetails('${comp.id}')">جزئیات بیشتر</button>
       </div>
     `;
     list.appendChild(card);
@@ -119,22 +105,17 @@ function renderComponents(filter = '') {
 
 function normalizeText(text) {
   if (!text) return '';
-  const persianDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-  const englishDigits = ['0','1','2','3','4','5','6','7','8','9'];
-  
-  let result = text.toString().toLowerCase();
-  persianDigits.forEach((p, i) => {
-    result = result.replaceAll(p, englishDigits[i]);
-  });
-  return result;
+  const p = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+  const e = ['0','1','2','3','4','5','6','7','8','9'];
+  let r = text.toString().toLowerCase();
+  p.forEach((d, i) => r = r.replaceAll(d, e[i]));
+  return r;
 }
 
 function searchComponents() {
-  const q = document.getElementById('search-input').value;
-  renderComponents(q);
+  renderComponents(document.getElementById('search-input').value);
 }
 
-// ==================== فرم ====================
 function openForm() {
   editingId = null;
   currentImage = null;
@@ -144,18 +125,9 @@ function openForm() {
 }
 
 function clearForm() {
-  document.getElementById('f-name').value = '';
-  document.getElementById('f-value').value = '';
-  document.getElementById('f-type').value = '';
-  document.getElementById('f-power').value = '';
-  document.getElementById('f-voltage').value = '';
-  document.getElementById('f-tolerance').value = '';
-  document.getElementById('f-package').value = '';
-  document.getElementById('f-temp').value = '';
-  document.getElementById('f-stock').value = '';
-  document.getElementById('f-current').value = '';
-  document.getElementById('f-location').value = '';
-  document.getElementById('f-description').value = '';
+  ['f-name','f-value','f-type','f-power','f-voltage','f-tolerance','f-package','f-temp','f-stock','f-current','f-location','f-description'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
   document.getElementById('image-preview').innerHTML = 'بدون عکس';
   document.getElementById('image-input').value = '';
 }
@@ -165,13 +137,12 @@ function closeForm() {
   renderComponents();
 }
 
-function previewImage(event) {
-  const file = event.target.files[0];
+function previewImage(e) {
+  const file = e.target.files[0];
   if (!file) return;
-
   const reader = new FileReader();
-  reader.onload = function(e) {
-    currentImage = e.target.result;
+  reader.onload = ev => {
+    currentImage = ev.target.result;
     document.getElementById('image-preview').innerHTML = `<img src="${currentImage}">`;
   };
   reader.readAsDataURL(file);
@@ -179,17 +150,13 @@ function previewImage(event) {
 
 function saveComponent() {
   const name = document.getElementById('f-name').value.trim();
-  if (!name) {
-    alert('نام قطعه الزامی است');
-    return;
-  }
+  if (!name) return alert('نام قطعه الزامی است');
 
   const components = getComponents();
-
   const data = {
     id: editingId || Date.now().toString(),
     category: currentCategory,
-    name: name,
+    name,
     value: document.getElementById('f-value').value.trim(),
     type: document.getElementById('f-type').value.trim(),
     power: document.getElementById('f-power').value.trim(),
@@ -205,10 +172,10 @@ function saveComponent() {
   };
 
   if (editingId) {
-    const index = components.findIndex(c => c.id === editingId);
-    if (index !== -1) {
-      if (!currentImage) data.image = components[index].image;
-      components[index] = data;
+    const i = components.findIndex(c => c.id === editingId);
+    if (i > -1) {
+      if (!currentImage) data.image = components[i].image;
+      components[i] = data;
     }
   } else {
     components.push(data);
@@ -218,7 +185,6 @@ function saveComponent() {
   closeForm();
 }
 
-// ==================== ویرایش ====================
 function editComponent(id) {
   const comp = getComponents().find(c => c.id === id);
   if (!comp) return;
@@ -240,64 +206,44 @@ function editComponent(id) {
   document.getElementById('f-location').value = comp.location || '';
   document.getElementById('f-description').value = comp.description || '';
 
-  const preview = document.getElementById('image-preview');
-  if (comp.image) {
-    preview.innerHTML = `<img src="${comp.image}">`;
-  } else {
-    preview.innerHTML = 'بدون عکس';
-  }
-
+  document.getElementById('image-preview').innerHTML = comp.image ? `<img src="${comp.image}">` : 'بدون عکس';
   showScreen('form-screen');
 }
 
-// ==================== حذف ====================
 function deleteComponent(id) {
-  if (!confirm('آیا مطمئن هستید که می‌خواهید این قطعه را حذف کنید؟')) return;
-
-  let components = getComponents().filter(c => c.id !== id);
-  saveComponents(components);
+  if (!confirm('آیا مطمئن هستید؟')) return;
+  saveComponents(getComponents().filter(c => c.id !== id));
   renderComponents(document.getElementById('search-input').value);
 }
 
-// ==================== جزییات ====================
 function showDetails(id) {
   const comp = getComponents().find(c => c.id === id);
   if (!comp) return;
 
-  const imgDiv = document.getElementById('details-image');
-  if (comp.image) {
-    imgDiv.innerHTML = `<img src="${comp.image}">`;
-  } else {
-    imgDiv.innerHTML = 'بدون عکس';
-  }
+  document.getElementById('details-image').innerHTML = comp.image ? `<img src="${comp.image}">` : 'بدون عکس';
 
   const fields = [
-    { label: 'نام قطعه', value: comp.name },
-    { label: 'مقدار / ظرفیت', value: comp.value },
-    { label: 'نوع قطعه', value: comp.type },
-    { label: 'توان', value: comp.power },
-    { label: 'ولتاژ', value: comp.voltage },
-    { label: 'تلورانس', value: comp.tolerance },
-    { label: 'نوع پکیج', value: comp.package },
-    { label: 'دمای کاری', value: comp.temp },
-    { label: 'موجودی', value: comp.stock },
-    { label: 'جریان', value: comp.current },
-    { label: 'محل نگهداری', value: comp.location },
-    { label: 'توضیحات', value: comp.description }
+    ['نام قطعه', comp.name],
+    ['مقدار / ظرفیت', comp.value],
+    ['نوع قطعه', comp.type],
+    ['توان', comp.power],
+    ['ولتاژ', comp.voltage],
+    ['تلورانس', comp.tolerance],
+    ['نوع پکیج', comp.package],
+    ['دمای کاری', comp.temp],
+    ['موجودی', comp.stock],
+    ['جریان', comp.current],
+    ['محل نگهداری', comp.location],
+    ['توضیحات', comp.description]
   ];
 
   const list = document.getElementById('details-list');
-  list.innerHTML = '';
-
-  fields.forEach(f => {
-    const item = document.createElement('div');
-    item.className = 'detail-item';
-    item.innerHTML = `
-      <span class="label">${f.label}:</span>
-      <span class="value">${f.value || '-'}</span>
-    `;
-    list.appendChild(item);
-  });
+  list.innerHTML = fields.map(([label, value]) => `
+    <div class="detail-item">
+      <span class="label">${label}:</span>
+      <span class="value">${value || '-'}</span>
+    </div>
+  `).join('');
 
   showScreen('details-screen');
 }
@@ -306,35 +252,28 @@ function closeDetails() {
   showScreen('category-screen');
 }
 
-// ==================== هشدار موجودی کم ====================
 function showLowStock() {
   const list = document.getElementById('lowstock-list');
-  list.innerHTML = '';
+  const low = getComponents().filter(c => c.stock < 4);
 
-  const lowItems = getComponents().filter(c => c.stock < 4);
-
-  if (lowItems.length === 0) {
-    list.innerHTML = '<p style="text-align:center;color:#27ae60;margin-top:40px;font-size:16px;">همه قطعات موجودی کافی دارند ✓</p>';
+  if (low.length === 0) {
+    list.innerHTML = '<p style="text-align:center;color:#27ae60;margin-top:50px;">همه قطعات موجودی کافی دارند ✓</p>';
   } else {
-    lowItems.forEach(comp => {
+    list.innerHTML = low.map(comp => {
       const cat = categories.find(c => c.id === comp.category);
-      const card = document.createElement('div');
-      card.className = 'low-stock-card';
-      card.innerHTML = `
-        <h3>⚠️ ${comp.name}</h3>
-        <p>دسته: ${cat ? cat.name : '-'}</p>
-        <p>مقدار/ظرفیت: ${comp.value || '-'}</p>
-        <p>توان: ${comp.power || '-'}</p>
-        <p style="color:#c0392b;font-weight:bold;">موجودی: ${comp.stock}</p>
+      return `
+        <div class="low-stock-card">
+          <h3>⚠️ ${comp.name}</h3>
+          <p>دسته: ${cat ? cat.name : '-'}</p>
+          <p>مقدار: ${comp.value || '-'}</p>
+          <p>توان: ${comp.power || '-'}</p>
+          <p style="color:#c0392b;font-weight:bold">موجودی: ${comp.stock}</p>
+        </div>
       `;
-      list.appendChild(card);
-    });
+    }).join('');
   }
-
   showScreen('lowstock-screen');
 }
 
-// ==================== شروع برنامه ====================
-document.addEventListener('DOMContentLoaded', function() {
-  renderCategories();
-});
+// شروع
+renderCategories();
