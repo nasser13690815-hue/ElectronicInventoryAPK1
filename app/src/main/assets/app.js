@@ -36,6 +36,8 @@ function goHome() {
 // ==================== صفحه اصلی ====================
 function renderCategories() {
   const grid = document.getElementById('categories-grid');
+  if (!grid) return;
+  
   grid.innerHTML = '';
 
   categories.forEach(cat => {
@@ -56,7 +58,7 @@ function openCategory(id, name) {
   showScreen('category-screen');
 }
 
-// ==================== دریافت قطعات از LocalStorage ====================
+// ==================== دریافت قطعات ====================
 function getComponents() {
   return JSON.parse(localStorage.getItem('components') || '[]');
 }
@@ -65,14 +67,13 @@ function saveComponents(data) {
   localStorage.setItem('components', JSON.stringify(data));
 }
 
-// ==================== نمایش کارت‌های یک دسته ====================
+// ==================== نمایش کارت‌ها ====================
 function renderComponents(filter = '') {
   const list = document.getElementById('components-list');
   list.innerHTML = '';
 
   let components = getComponents().filter(c => c.category === currentCategory);
 
-  // جستجو
   if (filter) {
     const normalizedFilter = normalizeText(filter);
     components = components.filter(c => {
@@ -107,22 +108,15 @@ function renderComponents(filter = '') {
         </div>
       </div>
       <div class="card-buttons">
-        <button class="btn-delete" onclick="deleteComponent('${comp.id}')">
-          🗑 حذف
-        </button>
-        <button class="btn-edit" onclick="editComponent('${comp.id}')">
-          ✏️ ویرایش
-        </button>
-        <button class="btn-details" onclick="showDetails('${comp.id}')">
-          ℹ️ جزئیات بیشتر
-        </button>
+        <button class="btn-delete" onclick="deleteComponent('${comp.id}')">🗑 حذف</button>
+        <button class="btn-edit" onclick="editComponent('${comp.id}')">✏️ ویرایش</button>
+        <button class="btn-details" onclick="showDetails('${comp.id}')">ℹ️ جزئیات بیشتر</button>
       </div>
     `;
     list.appendChild(card);
   });
 }
 
-// ==================== نرمال کردن متن برای جستجو (فارسی/انگلیسی) ====================
 function normalizeText(text) {
   if (!text) return '';
   const persianDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
@@ -140,7 +134,7 @@ function searchComponents() {
   renderComponents(q);
 }
 
-// ==================== فرم افزودن / ویرایش ====================
+// ==================== فرم ====================
 function openForm() {
   editingId = null;
   currentImage = null;
@@ -341,4 +335,6 @@ function showLowStock() {
 }
 
 // ==================== شروع برنامه ====================
-renderCategories();
+document.addEventListener('DOMContentLoaded', function() {
+  renderCategories();
+});
